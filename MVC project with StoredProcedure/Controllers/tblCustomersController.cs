@@ -70,6 +70,7 @@ namespace MVC_project_with_StoredProcedure.Controllers
             CustomerViewModel cvm = new CustomerViewModel()
             {
                 AccountTabs = accountlist
+
             };
             ViewBag.CustomerGender = new SelectList(db.tblGenders, "GenderID_Pk", "GenderName");
             ViewBag.CustomerNative = new SelectList(db.tblNatives, "NativeID_Pk", "NativeName");
