@@ -1,0 +1,92 @@
+﻿@model MVC_project_with_StoredProcedure.tblCustomer
+
+@{
+    ViewBag.Title = "Delete";
+}
+<style>
+body{
+        background-image:url('../../Image/back2.jpg');
+        background-size:cover;
+        background-repeat:no-repeat;
+    }
+</style>
+<h3>Are you sure you want to delete this Account?  :( </h3>
+<div>
+    <h4>tblCustomer</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerAge)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerAge)
+        </dd>
+
+        <dt>
+           Phone Number
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerContactNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerAddress)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerAddress)
+        </dd>
+
+        <dt>
+        Profile Picture
+        </dt>
+
+        <dd>
+            <img src="@Url.Content(Model.ImagePath)" width="100" height="100" />
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tblGender.GenderName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tblGender.GenderName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tblNative.NativeName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tblNative.NativeName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tblNominee.NomineeName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tblNominee.NomineeName)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

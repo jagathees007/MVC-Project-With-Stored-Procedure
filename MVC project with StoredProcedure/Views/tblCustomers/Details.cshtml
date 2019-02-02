@@ -1,0 +1,91 @@
+﻿@model MVC_project_with_StoredProcedure.tblCustomer
+
+@{
+    ViewBag.Title = "Details";
+}
+<script type="text/javascript">
+   function preventBack(){window.history.forward();}
+    setTimeout("preventBack()", 0);
+    window.onunload=function(){null};
+</script>
+<style>
+    body{
+        background-image:url('../../Image/back2.jpg');
+        background-size:cover;
+        background-repeat:no-repeat;
+    }
+</style>
+<div>
+    <h4 style="color:red;">Customer Details</h4>
+    <hr />
+    
+    <dl class="dl-horizontal">
+        
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerName)
+        </dt>
+       
+        <dd>
+            @Html.DisplayFor(model => model.CustomerName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerAge)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerAge)
+        </dd>
+
+        <dt>
+           Phone Number
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerContactNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerAddress)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model=>model.CustomerAddress)
+        </dd>
+       
+        <dt>
+            Profile Picture
+        </dt>
+        <dd>
+            <img src="@Url.Content(Model.ImagePath)" width="100" height="100" />
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tblGender.GenderName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tblGender.GenderName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tblNative.NativeName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tblNative.NativeName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tblNominee.NomineeName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tblNominee.NomineeName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.CustomerID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
